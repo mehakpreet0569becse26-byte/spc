@@ -1,0 +1,21 @@
+#include <stdio.h>
+
+int main() {
+    int n;
+
+    // Read the number of rows
+    if (scanf("%d", &n) != 1 || n < 1 || n > 26) {
+        return 1;
+    }
+
+    // Outer loop for each row from 1 to N
+    for (int i = 1; i <= n; i++) {
+        // Inner loop prints the first 'i' uppercase letters starting from 'A'
+        for (int j = 0; j < i; j++) {
+            printf("%c", 'A' + j);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
