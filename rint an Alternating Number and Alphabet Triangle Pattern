@@ -1,0 +1,28 @@
+#include <stdio.h>
+
+int main() {
+    int n;
+
+    // Read the integer N
+    if (scanf("%d", &n) != 1 || n < 1 || n > 9) {
+        return 1;
+    }
+
+    // Outer loop for each row from 1 to N
+    for (int i = 1; i <= n; i++) {
+        if (i % 2 != 0) {
+            // Odd row: print consecutive numbers starting from 1
+            for (int j = 1; j <= i; j++) {
+                printf("%d", j);
+            }
+        } else {
+            // Even row: print consecutive uppercase letters starting from 'A'
+            for (int j = 0; j < i; j++) {
+                printf("%c", 'A' + j);
+            }
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
