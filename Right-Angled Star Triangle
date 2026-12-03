@@ -1,0 +1,21 @@
+#include <stdio.h>
+
+int main() {
+    int n;
+
+    // Read the integer N
+    if (scanf("%d", &n) != 1 || n < 1) {
+        return 1;
+    }
+
+    // Outer loop for each row from 1 to N
+    for (int i = 1; i <= n; i++) {
+        // Inner loop prints 'i' stars on the current row
+        for (int j = 1; j <= i; j++) {
+            printf("*");
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
