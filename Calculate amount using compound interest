@@ -1,0 +1,11 @@
+#include <stdio.h>
+#include <math.h>
+
+int main() {
+    double p, r, t;
+    if (scanf("%lf %lf %lf", &p, &r, &t) == 3) {
+        double amount = p * pow((1.0 + r / 100.0), t);
+        printf("%.1f\n", amount);
+    }
+    return 0;
+}
