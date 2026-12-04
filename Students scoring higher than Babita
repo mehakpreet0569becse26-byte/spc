@@ -1,0 +1,61 @@
+#include <stdio.h>
+#include <string.h>
+
+/ Define the Student structure
+struct Student {
+    char name[105];
+    int marks[5];
+};
+
+// Helper function to compute a student's average marks across 5 subjects
+double getAverage(struct Student st) {
+    int sum = 0;
+    for (int i = 0; i < 5; i++) {
+        sum += st.marks[i];
+    }
+    return sum / 5.0;
+}
+
+// Input details of all n students
+void input(struct Student s[], int n) {
+    for (int i = 0; i < n; i++) {
+        scanf("%104s", s[i].name);
+        for (int j = 0; j < 5; j++) {
+            scanf("%d", &s[i].marks[j]);
+        }
+    }
+}
+
+// Find Babita's average and display all students with a strictly higher average
+void displayAboveBabita(struct Student s[], int n) {
+    double babita_avg = 0.0;
+
+    // Locate Babita and compute her average
+    for (int i = 0; i < n; i++) {
+        if (strcmp(s[i].name, "Babita") == 0) {
+            babita_avg = getAverage(s[i]);
+            break;
+        }
+    }
+
+    // Print students whose average is strictly greater than Babita's
+    for (int i = 0; i < n; i++) {
+        double avg = getAverage(s[i]);
+        if (avg > babita_avg) {
+            printf("%s %.2f\n", s[i].name, avg);
+        }
+    }
+}
+int main()
+{
+    struct Student s[100];
+    int n;
+
+    scanf("%d", &n);
+
+    input(s, n);
+
+    displayAboveBabita(s, n);
+
+    return 0;
+}
