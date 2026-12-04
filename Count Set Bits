@@ -1,0 +1,22 @@
+#include <stdio.h>
+
+int main() {
+    int n;
+    
+    // Read non-negative integer N
+    if (scanf("%d", &n) != 1) {
+        return 1;
+    }
+
+    int count = 0;
+
+    // Brian Kernighan's Algorithm: clear the lowest set bit in each step
+    while (n > 0) {
+        n = n & (n - 1);
+        count++;
+    }
+
+    printf("%d\n", count);
+
+    return 0;
+}
