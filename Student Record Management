@@ -1,0 +1,44 @@
+#include <stdio.h>
+#include <ctype.h>
+
+// Define the Student structure
+struct Student {
+    int rollno;
+    char name[55];
+    char course[25];
+};
+
+// Helper function to convert a string to uppercase in place
+void toUpperCase(char str[]) {
+    for (int i = 0; str[i] != '\0'; i++) {
+        str[i] = (char)toupper((unsigned char)str[i]);
+    }
+}
+
+int main() {
+    struct Student students[3];
+
+    // Read records for 3 students
+    for (int i = 0; i < 3; i++) {
+        if (scanf("%d", &students[i].rollno) != 1) {
+            return 1;
+        }
+        if (scanf("%50s", students[i].name) != 1) {
+            return 1;
+        }
+        if (scanf("%20s", students[i].course) != 1) {
+            return 1;
+        }
+
+        // Convert both name and course to uppercase to match sample output (BTech -> BTECH)
+        toUpperCase(students[i].name);
+        toUpperCase(students[i].course);
+    }
+
+    // Print finalized records
+    for (int i = 0; i < 3; i++) {
+        printf("%d %s %s\n", students[i].rollno, students[i].name, students[i].course);
+    }
+
+    return 0;
+}
