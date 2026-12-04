@@ -1,0 +1,19 @@
+#include <stdio.h>
+
+void printReverseFib(int n, int a, int b) {
+    if (n <= 0) {
+        return;
+    }
+    // Recurse first to reach the n-th term before printing
+    printReverseFib(n - 1, b, a + b);
+    // Print on the way back up the call stack (reverse order)
+    printf("%d\n", a);
+}
+
+int main() {
+    int n;
+    if (scanf("%d", &n) == 1) {
+        printReverseFib(n, 0, 1);
+    }
+    return 0;
+}
