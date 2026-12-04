@@ -1,0 +1,34 @@
+#include <stdio.h>
+
+int main() {
+    int n;
+
+    // Read the number of students N
+    if (scanf("%d", &n) != 1) {
+        return 1;
+    }
+
+    int marks;
+    int passed = 0;
+    int failed = 0;
+
+    // Loop through each student from 1 to N
+    for (int i = 1; i <= n; i++) {
+        if (scanf("%d", &marks) != 1) {
+            return 1;
+        }
+
+        if (marks >= 40) {
+            printf("Student %d: PASS\n", i);
+            passed++;
+        } else {
+            printf("Student %d: FAIL\n", i);
+            failed++;
+        }
+    }
+
+    printf("Passed = %d\n", passed);
+    printf("Failed = %d\n", failed);
+
+    return 0;
+}
