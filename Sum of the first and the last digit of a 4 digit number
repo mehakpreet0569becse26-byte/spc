@@ -1,0 +1,11 @@
+#include <stdio.h>
+
+int main() {
+    int n;
+    if (scanf("%d", &n) == 1) {
+        int first = n / 1000;
+        int last = n % 10;
+        printf("%d\n", first + last);
+    }
+    return 0;
+}
