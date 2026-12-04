@@ -1,0 +1,24 @@
+#include <stdio.h>
+
+int main() {
+    int n, k;
+    
+    // Read N and K
+    if (scanf("%d %d", &n, &k) != 2) {
+        return 1;
+    }
+
+    // Create the bitmask with 1 at the K-th position
+    // Using 1U (unsigned int) avoids undefined behavior if K is 31 on 32-bit systems
+    unsigned int mask = 1U << k;
+
+    int set_bit = n | mask;
+    int clear_bit = n & ~mask;
+    int toggle_bit = n ^ mask;
+
+    printf("Set: %d\n", set_bit);
+    printf("Clear: %d\n", clear_bit);
+    printf("Toggle: %d\n", toggle_bit);
+
+    return 0;
+}
