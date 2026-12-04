@@ -1,0 +1,27 @@
+#include <stdio.h>
+// Define the Bill structure
+struct Bill {
+    int units;
+    float rate;
+};
+
+// Reads units and rate, packages them into a Bill struct, and returns it
+struct Bill readData() {
+    struct Bill b;
+    scanf("%d %f", &b.units, &b.rate);
+    return b;
+}
+
+// Takes Bill by value, computes total cost, and returns it as float
+float calculateBill(struct Bill b) {
+    return b.units * b.rate;
+}
+int main() {
+    struct Bill currentBill = readData();
+    
+    float totalAmount = calculateBill(currentBill);
+    printf("%0.2f", totalAmount);
+    
+    return 0;
+}
+   
